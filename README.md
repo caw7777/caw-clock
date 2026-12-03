@@ -10,6 +10,8 @@ display) into a live **CAW (crow with knife)** display. It runs on its own: no H
 
 ![Burn alerts: a bridge burn, another wallet's burn and The Great Furnace's](docs/burn-screens.png)
 
+![The wallet screen: your CAW by chain and its value (made-up holdings)](docs/wallet-screen.png)
+
 ## What it shows
 
 - CAW price with a subscript zero count (`$0.0₈4785`), 1H and 24H change
