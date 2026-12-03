@@ -54,7 +54,7 @@ jobs:
       - name: Install build tools
         run: |
           python -m pip install "platformio==6.1.19"
-          (cd "$SOURCE_ROOT/firmware" && pio pkg install --environment sdpro)
+          (cd "$SOURCE_ROOT/firmware" && pio pkg install --environment sdpro_caw_standalone)
 
       - name: Native tests
         run: make -C "$SOURCE_ROOT" test-native
@@ -75,9 +75,10 @@ jobs:
           mkdir -p release
           NAME="caw-clock-$VERSION"
           cp "$BIN" "release/$NAME.bin"
-          tar -czf "release/$NAME-source.tar.gz" \
-            --exclude='.pio' --exclude='node_modules' --exclude='dist' \
-            -C "$(dirname "$SOURCE_ROOT")" "$(basename "$SOURCE_ROOT")"
+          # The source exactly as in the zip, without build or test outputs.
+          mkdir -p pristine
+          unzip -q caw-working-source.zip -d pristine
+          tar -czf "release/$NAME-source.tar.gz" -C pristine "$(basename "$SOURCE_ROOT")"
           cp "$SOURCE_ROOT/LICENSE" "$SOURCE_ROOT/THIRD_PARTY.md" release/
 
       # Installer for clocks still on their stock firmware ("SDP" file name for

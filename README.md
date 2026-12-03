@@ -174,7 +174,7 @@ The firmware source is in `caw-working-source.zip` (PlatformIO 6.1.19,
 ```sh
 unzip caw-working-source.zip -d build && cd build/caw-working
 pip install "platformio==6.1.19"
-(cd firmware && pio pkg install -e sdpro)
+(cd firmware && pio pkg install -e sdpro_caw_standalone)
 make test-native                      # native unit tests
 cd firmware && pio run -e sdpro_caw_standalone
 ```
@@ -206,7 +206,6 @@ database).
 |---|---|---|
 | Build CAW standalone | changes to the source zip | the ESP8266 firmware and the native tests |
 | Release CAW Clock firmware | a release is published (or a manual dry run) | both boards' firmware and installers, attached to the release |
-| Build CAW TLS probe | changes to the source zip | an HTTPS test firmware |
 
 ### Release files
 
