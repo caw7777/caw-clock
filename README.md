@@ -33,11 +33,20 @@ display) into a live **CAW (crow with knife)** display. It runs on its own: no H
 - a supply screen: where CAW is, with each chain's share in a ring, the
   circulating supply, total burned and holders
   ([picture](docs/supply-screen.png))
+- a wallet screen (optional): your CAW on every chain and its value, for up
+  to three 0x and three Solana addresses ([picture](docs/wallet-screen.png),
+  made-up holdings)
 
 It rotates through the main CAW pool on **Cronos, Solana, Base,
 Robinhood and BSC**, each with its chain logo.
 You choose the chains and the time on
 each in the settings page. Market cap is always the overall CAW figure.
+
+**Several clocks?** With **Clock sync** on, CAW Clocks on the same Wi-Fi
+rotate together and never show the same screen at once; with as many clocks
+as screens, each keeps its own screen and only the memes change. The clock
+with the lowest number leads: its chains, time per chain, screens and wallet
+addresses are used by all.
 
 Prices come from DexScreener, with GeckoTerminal as a backup and for chart
 history, over HTTPS with certificate checks.
@@ -102,17 +111,21 @@ new one. Settings and memes are kept ([details](INSTALL.md#troubleshooting)).
 
 `http://<clock address>/` (sign in as **admin**):
 
-Four tabs:
+Five tabs:
 
 - **Status**: price and last update for each chain; total burned, the last
   burns (each with a link to its transaction) and each chain's last check;
-  the clock's address, signal and memory
+  how far the supply and wallet screens are after a start; clock sync; the
+  clock's address, signal and memory
 - **Display**: brightness, night mode, chains (Cronos, Solana, Base,
   Robinhood, BSC), time on each chain, price alert, burn alert (on/off,
-  **Preview the burn alert**), supply screen (on/off), 12- or 24-hour clock,
-  time zone (63 zones)
+  **Preview the burn alert**), supply screen (on/off), clock sync (on/off),
+  12- or 24-hour clock, time zone (63 zones)
 - **Memes**: rotation, and the meme library (add, hide, delete, show all /
   hide all)
+- **Wallet**: the wallet tracker's addresses (one per line, up to three 0x
+  and three Solana) and what its screen shows: CAW and its value, CAW only,
+  or the value only
 - **System**: Wi-Fi, clock password, check for updates, firmware install,
   restart, factory reset
 - `http://<clock address>/api/status`: everything as JSON, including memory
@@ -140,6 +153,10 @@ is built into the firmware (the default time zone is UTC).
   needs the key shown only on the clock's screen. Nothing is erased.
 - **Safe mode:** after three quick restarts in a row the clock stops fetching
   prices and keeps the settings page and firmware upload working.
+- **Wallet addresses** stay on the clock. With clock sync on, the leading
+  clock sends them to the other clocks on your Wi-Fi (not encrypted), as it
+  sends its rotation settings; the status page never shows addresses or
+  amounts.
 - **Updates from the settings page** are downloaded from this repository's
   releases over HTTPS and installed only if their SHA-256 matches the
   release's `SHA256SUMS.txt`. The clock checks once a day (and when you press

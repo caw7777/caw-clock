@@ -192,8 +192,11 @@ Settings page: `http://<clock address>/`, user **admin**, your clock password.
 
 - **Status:** prices, burns, and the clock's address, signal and memory.
 - **Display:** brightness, night mode, which chains to show and for how long,
-  price alert, burn alert, supply screen, 12- or 24-hour clock, time zone.
+  price alert, burn alert, supply screen, clock sync, 12- or 24-hour clock,
+  time zone.
 - **Memes:** rotation, and adding or hiding memes.
+- **Wallet:** your 0x and Solana addresses for the wallet screen (up to
+  three of each, one per line). Leave them empty to turn it off.
 - **System:** Wi-Fi and clock password (change either at any time), check
   for updates and install them (route A), restart, factory reset. A factory
   reset erases Wi-Fi, password and settings: do this before you give the

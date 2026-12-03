@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.9.0
+
+- **Wallet tracker** (new **Wallet** tab, optional): your CAW on every chain
+  and its value, on a screen after the supply screen. Up to three 0x
+  addresses (the same address on every EVM chain) and three Solana
+  addresses, added up. Show CAW and its value, CAW only, or the value only.
+- **Clock sync** (Display tab, optional): CAW Clocks on the same Wi-Fi rotate
+  together and never show the same screen at once. With as many clocks as
+  screens, each keeps its own screen and only the memes change. The clock
+  with the lowest number leads; the others use its chains, time per chain,
+  screens and wallet addresses, and their Display tab links to it.
+- **Faster start:** the supply and wallet screens appear about a minute
+  after the clock starts (was about six).
+- **Status tab:** how far the supply and wallet screens are, and clock sync.
+- A chain's holder count is shown only once all its sources are in (Solana's
+  could show its first token's holders alone for a few minutes).
+
 ## v0.8.0
 
 - **Update notices:** the clock checks for a new version once a day. When one
