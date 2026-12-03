@@ -6,11 +6,9 @@ display) into a live **CAW (crow with knife)** display. It runs on its own: no H
 
 ![CAW Clock on its four chains: Cronos, Solana, Base and Robinhood](docs/caw-screens.png)
 
-![BSC, a burn alert and the supply screen](docs/caw-screens-new.png)
+![BSC, the supply screen and the wallet screen (made-up holdings)](docs/caw-screens-new.png)
 
 ![Burn alerts: a bridge burn, another wallet's burn and The Great Furnace's](docs/burn-screens.png)
-
-![The wallet screen: your CAW by chain and its value (made-up holdings)](docs/wallet-screen.png)
 
 ## What it shows
 
