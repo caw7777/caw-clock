@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.9.1
+
+- **Burn alerts sooner:** each chain is checked about every 2 minutes (was
+  about 6), and burn alerts can follow each other after 3 minutes (was 10).
+  Burns in between are still added up and shown together.
+- **Clock sync:** a following clock no longer replaces its own wallet
+  addresses with the leading clock's when its settings are saved. After a
+  burn alert, each clock goes straight back to its own screen. Sync ignores
+  chains this firmware doesn't have, and stays off in safe mode.
+- **Settings page:** a mistyped wallet address now refuses the whole form,
+  before any other setting has changed. The Status tab reloads itself only
+  during the first 15 minutes after a start.
+- **Status page:** the daily update check's last result (`updateCheck`).
+
 ## v0.9.0
 
 - **Wallet tracker** (new **Wallet** tab, optional): your CAW on every chain
