@@ -35,7 +35,7 @@ display) into a live **CAW (crow with knife)** display. It runs on its own: no H
   ([picture](docs/supply-screen.png))
 - a wallet screen (optional): your CAW on every chain and its value, for up
   to three 0x and three Solana addresses ([picture](docs/wallet-screen.png),
-  made-up holdings)
+  made-up holdings); CAW and its value, CAW only, or the value only
 
 It rotates through the main CAW pool on **Cronos, Solana, Base,
 Robinhood and BSC**, each with its chain logo.
@@ -60,6 +60,10 @@ burned is counted the way the CAW Discord's burn bot counts it.
 The supply screen adds up each chain's CAW supply from the same blockchain
 servers; holder counts come from GeckoTerminal (Solana counts both CAW
 tokens, as the CAW site does).
+
+The wallet screen asks the same blockchain servers for your addresses' CAW
+(the token balance on each EVM chain, both CAW tokens on Solana) and values
+it at the Cronos price, like the market cap.
 
 ## Install
 
