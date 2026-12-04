@@ -271,3 +271,46 @@ def candles(t, lt, H=1280):
         bd.rectangle([0, 0, 2 * wd - 1, body.height - 1], outline=(200, 255, 210, 255), width=4)
         im.alpha_composite(body, (cx - wd, int(top)))
     return im, top
+
+_FK = R.load_gif(R.A + "/memes/16-fire-knife.gif", (230, 230))
+def _furnace_thumb(t):
+    fr = R.gif_at(R.FURNACE, t)            # 560 x 419
+    s = fr.crop((70, 0, 490, 419)).resize((230, 230), Image.LANCZOS)
+    return s
+
+BURN_SCREENS = [  # thumb, amount, line, footer, route icons
+    ("knife", "67.11M", "bsc to solana", "bridged 13.42B  ·  total 11.521T", ("bsc", "solana")),
+    ("furnace", "119.04M", "The Great Furnace", "on cronos  ·  total 11.524T", None),
+]
+
+def burn_card(layer, t, lt, dur, which):
+    """The clock's own burn screen: picture, amount, CAW BURNED, route or burner, totals."""
+    thumb, amount, line, footer, route = BURN_SCREENS[which]
+    k_in = eo(lt / 0.25); k_out = eo((dur - lt) / 0.25)
+    off = int(-(1 - min(k_in, k_out)) * 760)
+    ch = 560
+    box = Image.new("RGBA", (W, ch), (0, 0, 0, 0))
+    d = ImageDraw.Draw(box)
+    d.rounded_rectangle([12, 0, W - 12, ch - 1], radius=26, fill=(0, 0, 0, 240), outline=(90, 40, 20), width=2)
+    img = R.gif_at(_FK, t) if thumb == "knife" else _furnace_thumb(t)
+    box.alpha_composite(img.convert("RGBA"), ((W - 230) // 2, 18))
+    big = R.outfit(104, 700)
+    d.text((W // 2, 312), amount, font=big, fill=(255, 145, 25), anchor="mm")
+    d.text((W // 2, 398), "CAW BURNED", font=R.outfit(54, 600), fill=(255, 72, 72), anchor="mm")
+    lf = R.outfit(40, 500)
+    if route:
+        a, b = route
+        wa = d.textlength(a, font=lf); wt = d.textlength(" to ", font=lf); wb = d.textlength(b, font=lf)
+        total = 44 + wa + wt + 44 + wb
+        x = (W - total) / 2
+        box.alpha_composite(R.icon(a, 38), (int(x), 448)); x += 44
+        d.text((x, 467), a, font=lf, fill=(255, 255, 255), anchor="lm"); x += wa
+        d.text((x, 467), " to ", font=lf, fill=(255, 255, 255), anchor="lm"); x += wt
+        box.alpha_composite(R.icon(b, 38), (int(x), 448)); x += 44
+        d.text((x, 467), b, font=lf, fill=(255, 255, 255), anchor="lm")
+    else:
+        d.text((W // 2, 467), line, font=lf, fill=(255, 255, 255), anchor="mm")
+    d.text((W // 2, 522), footer, font=R.outfit(30, 500), fill=(150, 150, 150), anchor="mm")
+    sc = 0.78
+    box = box.resize((int(W * sc), int(ch * sc)), Image.LANCZOS)
+    layer.alpha_composite(box, ((W - box.width) // 2, 150 + off))

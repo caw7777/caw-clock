@@ -263,12 +263,7 @@ def compose(t):
         if burn:
             lt = t - burn[0]
             R.embers(layer, t, 1.0)
-            c = (255, 170, 30) if int(lt * 8) % 2 else (255, 64, 40)
-            d.text((W // 2, 230), "BURN ALERT", font=R.BANG[120], fill=c, stroke_width=8, stroke_fill=(0, 0, 0), anchor="mm")
-            d.rounded_rectangle([40, 1110, W - 40, 1260], radius=20, fill=(0, 0, 0, 210), outline=(255, 120, 30), width=4)
-            layer.alpha_composite(R.ICON80[burn[1]], (70, 1145)); layer.alpha_composite(R.ICON80[burn[2]], (W - 150, 1145))
-            d.text((W // 2, 1150), f"{burn[1]} to {burn[2]}", font=R.OUT_F[40], fill=R.WHITE, anchor="mm")
-            d.text((W // 2, 1215), "0.5% BURNED", font=R.BANG[64], fill=(255, 200, 60), anchor="mm")
+            C.burn_card(layer, t, lt, R.BURN_LEN, R.BURNS.index(burn))
         R.slash(layer, t)
     if t < MUSIC:
         k0 = 1 - t / MUSIC
@@ -306,7 +301,7 @@ def main():
 
 if __name__ == "__main__":
     if OUT.endswith(".png"):
-        ts = [31.0, 32.1, 32.5, 32.9, 33.3, 33.8, 34.3, 34.9]
+        ts = [11.6, 12.0, 12.6, 13.3, 23.8, 24.3, 25.0, 25.6]
         tiles = [compose(t).resize((270, 480)) for t in ts]
         sheet = Image.new("RGB", (270 * 4, 480 * 2))
         for i, im in enumerate(tiles): sheet.paste(im, ((i % 4) * 270, (i // 4) * 480))
