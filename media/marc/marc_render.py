@@ -7,14 +7,17 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 OUT = sys.argv[1]
 T_START = float(sys.argv[2]) if len(sys.argv) > 2 else 0.0
 T_END = float(sys.argv[3]) if len(sys.argv) > 3 else 35.0
-SRC = "/root/.claude/uploads/5398c5d6-c8dd-5fca-a66b-a20d5f8f110a/2f9838a0-crow_with_knife_meme_edit_35sec.mp4"
+import os
+SRC = os.environ.get("CAW_AUDIO", "/root/.claude/uploads/5398c5d6-c8dd-5fca-a66b-a20d5f8f110a/2f9838a0-crow_with_knife_meme_edit_35sec.mp4")
+AUDIO_START = float(os.environ.get("CAW_AUDIO_START", 0))
+OUTRO_BAR = int(os.environ.get("CAW_OUTRO_BAR", 15))
 D = "/tmp/claude-0/s/871359474950/scratchpad"
 sys.argv = ["x", "/dev/null", "/dev/null", f"{D}/src/caw-working/assets"]
 sys.path.insert(0, D)
 import render as R
 import cards as C
 R.TICKTOCK_BIG[:] = [R.BAR0 + 6 * R.BAR]
-R.OUTRO = R.BAR0 + 15 * R.BAR
+R.OUTRO = R.BAR0 + OUTRO_BAR * R.BAR
 
 W, H, FPS = 720, 1280, 30
 BAR0, BAR, BEAT, EIGHTH, MUSIC = R.BAR0, R.BAR, R.BEAT, R.EIGHTH, R.MUSIC
@@ -129,7 +132,7 @@ def warp(p, zs, lean, nod, wob_t, shake=(0, 0)):
 def outfit_at(t):
     k = math.floor((t - BAR0) / BAR) if t >= BAR0 else -1
     seq = {-1: "plain", 0: "plain", 1: "plain", 2: "horns", 3: "horns", 4: "tophat", 5: "tophat", 6: "farmer",
-           7: "bavarian", 8: "dutch", 9: "dutch", 10: "guinness", 11: "guinness", 12: "plain", 13: "horns", 14: "tophat"}
+           7: "bavarian", 8: "dutch", 9: "dutch", 10: "guinness", 11: "guinness", 12: "plain", 13: "horns", 14: "tophat", 15: "farmer"}
     return seq.get(k, "plain"), k
 
 def comp_rgba(base, rgba, dx=0, dy=0):
@@ -192,7 +195,7 @@ def compose(t):
     zs = 1 - sq
     # pop when the outfit changes
     k_t = (t - (BAR0 + k * BAR)) if k >= 0 else 9
-    pop = 1 + 0.12 * math.exp(-k_t * 12) if k in (2, 4, 6, 7, 8, 10, 12, 13, 14) else 1
+    pop = 1 + 0.12 * math.exp(-k_t * 12) if k in (2, 4, 6, 7, 8, 10, 12, 13, 14, 15) else 1
     zs *= pop
     out, km = warp(p, zs, lean, nod, t, shake)
     if outro:
@@ -219,7 +222,7 @@ def compose(t):
     out[..., :3] = out[..., :3] + (km * band * 255 * 0.9)[..., None] * (1.0 if on else 0.3)
     frame = comp_rgba(frame, np.clip(out, 0, 255), 0, lift)
     # outfit-change flash
-    if k_t < 0.12 and k in (2, 4, 6, 7, 8, 10, 12, 13, 14):
+    if k_t < 0.12 and k in (2, 4, 6, 7, 8, 10, 12, 13, 14, 15):
         frame = frame + 255 * (1 - k_t / 0.12) * 0.6
     img = Image.fromarray(np.clip(frame, 0, 255).astype(np.uint8)).convert("RGBA")
     # ---- UI
@@ -234,7 +237,7 @@ def compose(t):
         if k in (2, 3): card = (C.supply_card, BAR0 + 2 * BAR, 2 * BAR)
         elif k in (9, 10): card = (C.wallet_card, BAR0 + 9 * BAR, 2 * BAR)
         elif k in (12, 13): card = (C.sync_card, BAR0 + 12 * BAR, 2 * BAR)
-        elif k == 14: card = (C.soon_card, BAR0 + 14 * BAR, BAR)
+        elif 14 <= k < OUTRO_BAR: card = (C.soon_card, BAR0 + 14 * BAR, (OUTRO_BAR - 14) * BAR)
         if card and t < card[1] + card[2]:
             card[0](layer, t, t - card[1], card[2])
         if not burn and not price and on and k >= 0:
@@ -289,7 +292,7 @@ def compose(t):
 
 def main():
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
-                            "-i", "-", "-ss", str(T_START), "-t", str(T_END - T_START), "-i", SRC, "-map", "0:v", "-map", "1:a",
+                            "-i", "-", "-ss", str(AUDIO_START + T_START), "-t", str(T_END - T_START), "-i", SRC, "-af", f"afade=t=out:st={max(0, T_END - T_START - 0.8)}:d=0.8", "-map", "0:v", "-map", "1:a",
                             "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac",
                             "-b:a", "192k", "-movflags", "+faststart", "-shortest", OUT], stdin=subprocess.PIPE)
     f = int(T_START * FPS)
@@ -301,7 +304,7 @@ def main():
 
 if __name__ == "__main__":
     if OUT.endswith(".png"):
-        ts = [11.6, 12.0, 12.6, 13.3, 23.8, 24.3, 25.0, 25.6]
+        ts = [0.7, 3.0, 11.0, 17.0, 24.0, 28.5, 31.5, 34.0]
         tiles = [compose(t).resize((270, 480)) for t in ts]
         sheet = Image.new("RGB", (270 * 4, 480 * 2))
         for i, im in enumerate(tiles): sheet.paste(im, ((i % 4) * 270, (i // 4) * 480))
