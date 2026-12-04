@@ -48,9 +48,10 @@ And between the chains:
 
 With **Clock sync** on, CAW Clocks on the same Wi-Fi rotate together and
 never show the same screen at once. With as many clocks as screens, each keeps
-its own screen and only the memes change. The clock with the lowest number
-leads: the others use its chains, time per chain, screens and wallet
-addresses, and their Display tab links to it.
+its own screen and only the memes change. One clock leads, chosen
+automatically by its chip ID (a number built into each clock; the Status tab
+says whether a clock leads or follows). The others use its chains, time per
+chain, screens and wallet addresses, and their Display tab links to it.
 
 ### Where the figures come from
 
