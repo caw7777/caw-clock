@@ -282,7 +282,7 @@ def compose(t):
             f = ImageFont.truetype(f"{D}/src/caw-working/assets/fonts/Bangers-Regular.ttf", int(150 * (1.12 - 0.12 * R.ease_out(ph * 4))))
             d.text((W // 2, 105), f"+{int(1000 * g):,}%", font=f, fill=(46, 230, 90, ga) if int(t * 8) % 2 else (255, 255, 255, ga),
                    stroke_width=9, stroke_fill=(0, 0, 0, ga), anchor="mm")
-            d.text((W // 2, 200), "MONSTER GREEN CANDLE", font=R.BANG[56], fill=(255, 220, 60, ga), stroke_width=5, stroke_fill=(0, 0, 0, ga), anchor="mm")
+            d.text((W // 2, 200), "CROW WITH KNIFE IS THE ONLY OPTION", font=R.BANG[44], fill=(255, 220, 60, ga), stroke_width=5, stroke_fill=(0, 0, 0, ga), anchor="mm")
         a = int(255 * R.ease_out((lt - 1.3) / 0.5))
         d.rectangle([0, 1030, W, H], fill=(0, 0, 0, int(a * 0.6)))
         d.text((W // 2, 1060), "coming soon: CAW-verse · LP tracker", font=R.OUT_F[28], fill=(255, 220, 60, a), stroke_width=3, stroke_fill=(0, 0, 0, a), anchor="mm")
