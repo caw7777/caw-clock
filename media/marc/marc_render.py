@@ -12,6 +12,9 @@ D = "/tmp/claude-0/s/871359474950/scratchpad"
 sys.argv = ["x", "/dev/null", "/dev/null", f"{D}/src/caw-working/assets"]
 sys.path.insert(0, D)
 import render as R
+import cards as C
+R.TICKTOCK_BIG[:] = [R.BAR0 + 6 * R.BAR]
+R.OUTRO = R.BAR0 + 15 * R.BAR
 
 W, H, FPS = 720, 1280, 30
 BAR0, BAR, BEAT, EIGHTH, MUSIC = R.BAR0, R.BAR, R.BEAT, R.EIGHTH, R.MUSIC
@@ -157,6 +160,13 @@ def compose(t):
         bg = np.asarray(cv.crop((l, 0, l + W, H))).astype(np.float32) * 0.8
     else:
         bg = BG[name].copy()
+    ctop = None
+    if outro:
+        lt_o = t - R.OUTRO
+        cim, ctop = C.candles(t, lt_o)
+        ca = np.asarray(cim).astype(np.float32)
+        al = ca[..., 3:4] / 255
+        bg = bg * (1 - al) + ca[..., :3] * al
     if price:
         bg = bg * 0.8 + np.array([0, 70, 25], np.float32) * (0.5 + 0.5 * math.sin(t * 20))
     # ---- motion
@@ -174,15 +184,21 @@ def compose(t):
         lean -= 0.0
     float_y = 0
     if outro:
-        float_y = -60 - 25 * math.sin(t * 2.2)
-        lean = 0.12 * math.sin(t * 1.5)
-        sq = 0
+        float_y = min(0, ctop - FEET_Y + 6) - 10 * abs(math.sin(math.pi * ph)) * (1 if ctop < 1100 else 0)
+        lean = 0.06 * math.sin(math.pi * (t - BAR0) / BEAT)
+        top_hit = C.candle_top(t - R.OUTRO)[1]
+        if 0.98 < top_hit < 1:
+            r = random.Random(int(t * 60)); shake = (r.uniform(-8, 8), r.uniform(-6, 6))
     zs = 1 - sq
     # pop when the outfit changes
     k_t = (t - (BAR0 + k * BAR)) if k >= 0 else 9
     pop = 1 + 0.12 * math.exp(-k_t * 12) if k in (2, 4, 6, 7, 8, 10, 12, 13, 14) else 1
     zs *= pop
     out, km = warp(p, zs, lean, nod, t, shake)
+    if outro:
+        sc_ = 0.72
+        M = np.float32([[sc_, 0, CX * (1 - sc_)], [0, sc_, FEET_Y * (1 - sc_)]])
+        out = cv2.warpAffine(out, M, (W, H)); km = cv2.warpAffine(km, M, (W, H))
     lift = -hop + float_y
     # ---- shadow
     frame = bg
@@ -213,22 +229,34 @@ def compose(t):
     d = ImageDraw.Draw(layer)
     if not outro:
         R.header(layer, t, chain_idx)
-        if on:
-            R.analog_clock(layer, W - 78, 250, 62, t)
         nm, col, dg, h1, h24 = R.CHAINS[chain_idx]
-        if not burn and on:
+        card = None
+        if k in (2, 3): card = (C.supply_card, BAR0 + 2 * BAR, 2 * BAR)
+        elif k in (9, 10): card = (C.wallet_card, BAR0 + 9 * BAR, 2 * BAR)
+        elif k in (12, 13): card = (C.sync_card, BAR0 + 12 * BAR, 2 * BAR)
+        elif k == 14: card = (C.soon_card, BAR0 + 14 * BAR, BAR)
+        if card and t < card[1] + card[2]:
+            card[0](layer, t, t - card[1], card[2])
+        if not burn and not price and on and k >= 0:
+            C.buzzword2(layer, t, k, t - (BAR0 + k * BAR + BEAT), k % 2, 960 if card else 390)
+        in_card = bool(card and t < card[1] + card[2])
+        if on and not in_card:
+            R.analog_clock(layer, W - 78, 250, 62, t)
+        if not burn and on and not in_card:
             live = int(dg) + ((n * 7) % 5 - 2)
             if price: live += int((t - R.PRICE_ALERT[0]) / BAR * 380)
             R.price_text(d, 22, 168, str(live), 70, color=R.GREEN if price and int(t * 6) % 2 == 0 else R.WHITE)
             d.text((24, 262), "24H", font=R.OUT_F[28], fill=R.GREY)
             d.text((80, 262), "+12.4%" if price else h24, font=R.OUT_F[28], fill=R.RED if h24.startswith("-") and not price else R.GREEN)
+        if not burn and on:
             tk = Image.new("RGBA", (W, H), (0, 0, 0, 0)); R.ticker(tk, t, chain_idx)
             layer.alpha_composite(tk.crop((0, 880, W, 950)), (0, 1195))
-            layer.alpha_composite(Image.new("RGBA", (1, 1)), (0, 0))
-            R.tick_tock_pop(layer, t)
-            for s in R.TICKTOCK_BIG:
-                R.big_tick_tock(layer, t, s)
-            R.caw_bubble(layer, t)
+            if not in_card:
+                R.tick_tock_pop(layer, t)
+            for s_ in R.TICKTOCK_BIG:
+                R.big_tick_tock(layer, t, s_)
+            if not in_card:
+                R.caw_bubble(layer, t)
         if price:
             d.text((W // 2, 420), "PRICE ALERT", font=R.BANG[96], fill=R.GREEN if int(t * 6) % 2 else R.WHITE,
                    stroke_width=7, stroke_fill=(0, 0, 0), anchor="mm")
@@ -248,12 +276,18 @@ def compose(t):
     if outro:
         lt = t - R.OUTRO
         a = int(255 * R.ease_out(lt / 0.5))
-        word = "TICK" if n % 2 == 0 else "TOCK"
-        f = ImageFont.truetype(f"{D}/src/caw-working/assets/fonts/Bangers-Regular.ttf", int(130 * (1.15 - 0.15 * R.ease_out(ph * 4))))
-        d.text((W // 2, 180), word, font=f, fill=((255, 220, 60) if word == "TICK" else (255, 64, 64)) + (a,),
-               stroke_width=8, stroke_fill=(0, 0, 0, a), anchor="mm")
+        g = C.candle_top(lt)[1]
+        if g > 0.3:
+            ga = int(255 * min(1, (g - 0.3) / 0.3))
+            f = ImageFont.truetype(f"{D}/src/caw-working/assets/fonts/Bangers-Regular.ttf", int(150 * (1.12 - 0.12 * R.ease_out(ph * 4))))
+            d.text((W // 2, 105), f"+{int(1000 * g):,}%", font=f, fill=(46, 230, 90, ga) if int(t * 8) % 2 else (255, 255, 255, ga),
+                   stroke_width=9, stroke_fill=(0, 0, 0, ga), anchor="mm")
+            d.text((W // 2, 200), "MONSTER GREEN CANDLE", font=R.BANG[56], fill=(255, 220, 60, ga), stroke_width=5, stroke_fill=(0, 0, 0, ga), anchor="mm")
+        a = int(255 * R.ease_out((lt - 1.3) / 0.5))
+        d.rectangle([0, 1030, W, H], fill=(0, 0, 0, int(a * 0.6)))
+        d.text((W // 2, 1060), "coming soon: CAW-verse · LP tracker", font=R.OUT_F[28], fill=(255, 220, 60, a), stroke_width=3, stroke_fill=(0, 0, 0, a), anchor="mm")
         d.text((W // 2, 1140), "CAW CLOCK", font=R.BANG[96], fill=(255, 255, 255, a), stroke_width=6, stroke_fill=(0, 0, 0, a), anchor="mm")
-        d.text((W // 2, 1210), "the crow always knows the time", font=R.OUT_F[32], fill=(230, 230, 230, a), anchor="mm")
+        d.text((W // 2, 1208), "tick tock motherfuckers caw caw", font=R.BANG[44], fill=(255, 220, 60, a), stroke_width=3, stroke_fill=(0, 0, 0, a), anchor="mm")
         d.text((W // 2, 1252), "github.com/caw7777/caw-clock", font=R.OUT_F[24], fill=(46, 230, 90, a), anchor="mm")
     img.alpha_composite(layer)
     return img.convert("RGB")
@@ -272,7 +306,7 @@ def main():
 
 if __name__ == "__main__":
     if OUT.endswith(".png"):
-        ts = [0.5, 3.0, 6.0, 9.6, 12.0, 18.0, 20.5, 33.0]
+        ts = [31.0, 32.1, 32.5, 32.9, 33.3, 33.8, 34.3, 34.9]
         tiles = [compose(t).resize((270, 480)) for t in ts]
         sheet = Image.new("RGB", (270 * 4, 480 * 2))
         for i, im in enumerate(tiles): sheet.paste(im, ((i % 4) * 270, (i // 4) * 480))
