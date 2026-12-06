@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.9.2
+
+- **Old clock (ESP8266):** a smaller firmware, so there is more room on the
+  board for later updates, and more working memory to spare while it fetches
+  prices, burns and updates.
+- **Clock sync:** the Display tab and README now say how the leading clock
+  is chosen: automatically, by its chip ID (the Status tab says which clock
+  leads).
+- **Downloads:** a smaller source archive (the source only, without build
+  files).
+
 ## v0.9.1
 
 - **Burn alerts sooner:** each chain is checked about every 2 minutes (was
