@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.9.3
+
+- **Old clock (ESP8266): more reliable updates.** "Check for updates" no
+  longer stops with "Not enough memory to connect" when there is enough
+  memory for the download.
+- **Firmware box:** after an update on the old clock, how much memory the
+  download had.
+
 ## v0.9.2
 
 - **Old clock (ESP8266):** a smaller firmware, so there is more room on the
