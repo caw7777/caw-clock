@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.0.0
+
+- **LP screen** (Wallet tab, optional): the CAW your wallet addresses hold in
+  liquidity pools, per chain, and the value of those positions, on a screen
+  after the wallet screen. Classic pools on Cronos (VVS, MM Finance), Base
+  (Uniswap, Aerodrome) and BSC (PancakeSwap), staked VVS pool tokens,
+  concentrated (v3) positions on Cronos (Obsidian), Base (Uniswap, Aerodrome)
+  and Robinhood (Uniswap), and Raydium on Solana. Show CAW and value, CAW
+  only, or the value only.
+- **Clock sync:** the LP screen rotates through the group when the leading
+  clock shows it. Clocks still on 0.9.3 leave it out of their rotation, so
+  update every clock in a group.
+
 ## v0.9.3
 
 - **Old clock (ESP8266): more reliable updates.** "Check for updates" no

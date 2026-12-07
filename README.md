@@ -43,6 +43,10 @@ And between the chains:
 - **Wallet screen** (optional): your CAW on every chain and its value, for up
   to three 0x and three Solana addresses; CAW and its value, CAW only, or the
   value only ([picture](docs/wallet-screen.png), made-up holdings).
+- **LP screen** (optional): the CAW the same addresses hold in liquidity
+  pools, per chain, and the value of those positions (both tokens): classic
+  pools and concentrated (v3) positions, staked VVS pool tokens included
+  ([picture](docs/lp-screen.png), made-up holdings).
 
 ### Several clocks
 
@@ -66,6 +70,13 @@ chain, screens and wallet addresses, and their Display tab links to it.
   does).
 - **Wallet:** the same blockchain servers (each EVM chain's token balance,
   both CAW tokens on Solana), valued at the Cronos price like the market cap.
+- **LP:** the same blockchain servers. Cronos: VVS, MM Finance, Obsidian;
+  Base: Uniswap, Aerodrome; BSC: PancakeSwap; Robinhood: Uniswap; Solana:
+  Raydium. A pool's CAW is your share of it; a concentrated position's comes
+  from its range and the pool's price, fees it is owed included. The other
+  token is valued at the pool's own price when it is USDC, USDT, USDG, WETH,
+  WCRO or WBNB (in other pools only the CAW counts). Each chain is checked
+  about every 15 minutes.
 
 ## Install
 
@@ -116,7 +127,7 @@ new one. Settings and memes are kept ([details](INSTALL.md#troubleshooting)).
 
 - **Status:** each chain's price and last update; total burned, the last
   burns (each with a link to its transaction) and each chain's last check;
-  after a start, how far the supply and wallet screens are; clock sync; the
+  after a start, how far the supply, wallet and LP screens are; clock sync; the
   clock's address, signal and memory
 - **Display:** brightness, night mode, chains and the time on each, price
   alert, burn alert (with **Preview the burn alert**), supply screen, clock
@@ -124,7 +135,8 @@ new one. Settings and memes are kept ([details](INSTALL.md#troubleshooting)).
 - **Memes:** rotation, and the meme library (add, hide, delete, show all /
   hide all)
 - **Wallet:** your 0x and Solana addresses (one per line, up to three of
-  each; leave them empty to turn it off) and what the wallet screen shows
+  each; leave them empty to turn it off), what the wallet screen shows, and
+  the LP screen (off, or what it shows)
 - **System:** Wi-Fi, clock password, check for updates, install a file,
   restart, factory reset
 
