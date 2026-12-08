@@ -42,7 +42,9 @@ And between the chains:
   ([picture](docs/supply-screen.png)).
 - **Wallet screen** (optional): your CAW on every chain and its value, for up
   to three 0x and three Solana addresses; CAW and its value, CAW only, or the
-  value only ([picture](docs/wallet-screen.png), made-up holdings).
+  value only ([picture](docs/wallet-screen.png), made-up holdings). Names
+  from Unstoppable Domains (".caw" and the others) work too: the clock looks
+  up their addresses.
 - **LP screen** (optional): the CAW the same addresses hold in liquidity
   pools, per chain, and the value of those positions (both tokens): classic
   pools and concentrated (v3) positions, staked VVS pool tokens included
@@ -70,6 +72,8 @@ chain, screens and wallet addresses, and their Display tab links to it.
   does).
 - **Wallet:** the same blockchain servers (each EVM chain's token balance,
   both CAW tokens on Solana), valued at the Cronos price like the market cap.
+  Wallet names: Unstoppable Domains' name registry on Base, then Polygon,
+  through the same servers (no account or key).
 - **LP:** the same blockchain servers. Cronos: VVS, MM Finance, Obsidian;
   Base: Uniswap, Aerodrome; BSC: PancakeSwap; Robinhood: Uniswap; Solana:
   Raydium. A pool's CAW is your share of it; a concentrated position's comes
@@ -135,7 +139,8 @@ new one. Settings and memes are kept ([details](INSTALL.md#troubleshooting)).
 - **Memes:** rotation, and the meme library (add, hide, delete, show all /
   hide all)
 - **Wallet:** your 0x and Solana addresses (one per line, up to three of
-  each; leave them empty to turn it off), what the wallet screen shows, and
+  each; leave them empty to turn it off), up to three names (name.caw), what
+  the wallet screen shows, and
   the LP screen (off, or what it shows)
 - **System:** Wi-Fi, clock password, check for updates, install a file,
   restart, factory reset
@@ -173,7 +178,8 @@ the clock starts in setup mode.
   only on the clock's screen. Nothing is erased.
 - **Safe mode:** after three quick restarts in a row the clock stops fetching
   prices and keeps the settings page and firmware upload working.
-- **Wallet addresses** stay on the clock. With clock sync on, the clocks
+- **Wallet addresses and names** stay on the clock; a name is looked up on
+  the blockchain servers above. With clock sync on, the clocks
   announce themselves on your Wi-Fi every 10 seconds (UDP broadcast, port
   41777), and the leading clock sends its wallet addresses to the others the
   same way, not encrypted.

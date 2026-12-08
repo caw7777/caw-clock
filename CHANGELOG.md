@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.1.0
+
+- **Wallet names:** the wallet and LP screens take Unstoppable Domains names
+  (".caw" and the others) as well as addresses: up to three on the Wallet
+  tab. The clock looks up each name's 0x and Solana addresses on chain (Base,
+  then Polygon), adds them to the ones typed in, and looks again once a day.
+  The Wallet tab shows each name's addresses, the Status tab how the lookup
+  is going, and the wallet and LP screens show the name.
+
 ## v1.0.0
 
 - **LP screen** (Wallet tab, optional): the CAW your wallet addresses hold in
