@@ -1,5 +1,20 @@
 # Changelog
 
+## v1.2.0
+
+- **Sign-in page:** the settings page has its own sign-in page instead of
+  the browser's password box, which some browsers and browser policies
+  block. The password itself is never sent, the browser stays signed in
+  until the clock restarts, and the System tab has **Sign out**. Tools such
+  as curl still sign in as before.
+- **Wi-Fi setup:** if the clock can't join after setup (a wrong Wi-Fi
+  password, say), its setup network comes back after 1 minute instead of 2.
+- **Display tab:** clock sync says up front that the leading clock shares
+  its public wallet addresses with the other clocks on the Wi-Fi.
+- **Wallet tab:** simpler wording for wallet names.
+- **/api/status:** each LP chain says whether the wallets hold CAW in its
+  pools (classic pools included), still without amounts.
+
 ## v1.1.0
 
 - **Wallet names:** the wallet and LP screens take Unstoppable Domains names

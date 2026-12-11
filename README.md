@@ -59,6 +59,11 @@ automatically by its chip ID (a number built into each clock; the Status tab
 says whether a clock leads or follows). The others use its chains, time per
 chain, screens and wallet addresses, and their Display tab links to it.
 
+Use clock sync on your own Wi-Fi. The leading clock shares its public wallet
+addresses with every clock on the same Wi-Fi that has sync on, and those
+clocks show its wallets. On shared Wi-Fi (an office, a share house), that
+includes other people's clocks.
+
 ### Where the figures come from
 
 - **Prices:** DexScreener, with GeckoTerminal as a backup and for the chart
@@ -110,11 +115,10 @@ clock while it restarts after an install. Other routes are in
    clock password (8–32 characters) and check the time zone (preselected from
    your phone).
 4. The clock joins your Wi-Fi and shows **Connected** and its settings-page
-   address for 10 seconds. Sign in there as **admin** with the clock
-   password.
+   address for 10 seconds. Sign in there with the clock password.
 
 If it can't join, it says why ("network not found", "check the Wi-Fi
-password") and reopens the setup network after 2 minutes.
+password") and reopens the setup network after a minute.
 
 **ESP32-C2 board after its installer:** the clock joins the Wi-Fi it already
 used and shows its settings-page address, without a setup network. Open it
@@ -127,7 +131,7 @@ new one. Settings and memes are kept ([details](INSTALL.md#troubleshooting)).
 
 ## Settings page
 
-`http://<clock address>/`, signed in as **admin**. Five tabs:
+`http://<clock address>/`, signed in with the clock password. Five tabs:
 
 - **Status:** each chain's price and last update; total burned, the last
   burns (each with a link to its transaction) and each chain's last check;
@@ -142,8 +146,8 @@ new one. Settings and memes are kept ([details](INSTALL.md#troubleshooting)).
   each; leave them empty to turn it off), up to three names (name.caw), what
   the wallet screen shows, and
   the LP screen (off, or what it shows)
-- **System:** Wi-Fi, clock password, check for updates, install a file,
-  restart, factory reset
+- **System:** Wi-Fi, clock password, sign out, check for updates, install a
+  file, restart, factory reset
 
 `http://<clock address>/api/status` has everything as JSON, including memory
 and the last restart reason, but never wallet addresses or amounts.
@@ -156,9 +160,12 @@ the clock starts in setup mode.
 
 - **Internet data** (prices, burns, wallets, updates): HTTPS with certificate
   checks against built-in roots (GTS, ISRG, SSL.com, USERTrust).
-- **Settings page:** HTTP on your network with Digest sign-in, so the password
-  is never sent in clear; the page content isn't encrypted. Without a clock
-  password it answers only at the clock's own address or network name, so a
+- **Settings page:** HTTP on your network. Its sign-in page never sends the
+  password: it sends a one-time code scrambled with it (SHA-256), and the
+  browser then stays signed in until the clock restarts or you sign out. Five
+  wrong passwords lock sign-in for a minute. Tools such as curl can sign in
+  with Digest (user **admin**). The page content isn't encrypted. Without a
+  clock password it answers only at the clock's own address or network name, so a
   website can't reach it through a domain pointed at the clock (DNS
   rebinding). Set a password anyway.
 - **Firmware uploads** need the clock password (or the setup network, whose

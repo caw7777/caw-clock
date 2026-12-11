@@ -60,8 +60,9 @@ Find the firmware your clock runs now:
 
 ### A. Already running CAW Clock
 
-1. Open the clock's settings page (`http://<clock address>/`) and sign in as
-   **admin** with your clock password.
+1. Open the clock's settings page (`http://<clock address>/`) and sign in
+   with your clock password (versions before 1.2.0 ask for the user name
+   **admin** too).
 2. On v0.4.0 or later: **System** tab → **Check for updates** → **Install**.
    Otherwise: **System** tab → **Install a file**, choose the `.bin` file,
    press **Install firmware**.
@@ -77,7 +78,7 @@ No home Wi-Fi? Join the clock's setup network instead (see
 1. Open the Mini Display web page and sign in.
 2. Go to **Firmware**, upload the CAW `.bin`, and wait for the restart.
 3. CAW Clock keeps the Wi-Fi details and the interface password (now your
-   clock password; user **admin**). Set your time zone on the settings page.
+   clock password). Set your time zone on the settings page.
    **If you never set an interface password, the settings page is open to
    anyone on your network:** set a clock password there straight away.
 4. In Home Assistant, remove the Mini Display device for this clock: CAW Clock
@@ -101,7 +102,7 @@ internet access.
    characters) and check the time zone, then press **Install**.
 5. The installer downloads CAW Clock from the release, checks its SHA-256 and
    installs it. The clock restarts into CAW Clock, joins your Wi-Fi and shows
-   its settings-page address. Sign in as **admin** with your clock password.
+   its settings-page address. Sign in with your clock password.
 
 If the factory page shows **Not found**, the update handler still works: on a
 computer joined to the same network, run this in the folder with the file
@@ -138,8 +139,8 @@ out of the box, set up with the factory instructions), with internet access.
    **INSTALLING**, **DONE**. It takes a few minutes. Don't unplug it while it
    shows **INSTALLING**.
 4. CAW Clock starts, joins the same Wi-Fi and shows **Connected** with its
-   settings-page address for 10 seconds. Open it and sign in as **admin**
-   (there is no password yet), then straight away set a **clock password**
+   settings-page address for 10 seconds. Open it (there is no password yet,
+   so no sign-in), then straight away set a **clock password**
    (**System** tab) and your **time zone** (**Display** tab: until then the
    clock shows UTC). Until a password
    is set, anyone on your network can change the settings.
@@ -188,7 +189,7 @@ Prices and the chart appear within a minute or two.
 
 ## Everyday use
 
-Settings page: `http://<clock address>/`, user **admin**, your clock password.
+Settings page: `http://<clock address>/`, signed in with your clock password.
 
 - **Status:** prices, burns, and the clock's address, signal and memory.
 - **Display:** brightness, night mode, which chains to show and for how long,
@@ -206,7 +207,7 @@ Settings page: `http://<clock address>/`, user **admin**, your clock password.
 
 | What you see | What to do |
 |---|---|
-| **Can't join Wi-Fi** / **Wi-Fi lost** with a reason | The clock reopens its setup network 2 minutes after losing Wi-Fi. Join it and fix the details. "network not found" usually means a typo or a 5 GHz-only network; "check the Wi-Fi password" means the password was refused. |
+| **Can't join Wi-Fi** / **Wi-Fi lost** with a reason | The clock reopens its setup network if it can't join: after 1 minute when it starts up, or 2 minutes after losing a working connection. Join it and fix the details. "network not found" usually means a typo or a 5 GHz-only network; "check the Wi-Fi password" means the password was refused. |
 | Forgot the clock password | **Recovery mode:** unplug the clock and plug it back in **3 times in a row**, each time within 10 seconds. The screen shows **Recovery** with its setup network and key: join it, open `http://192.168.4.1` and enter a new clock password (leave the Wi-Fi password empty to keep it). Settings and memes are kept. The setup network closes by itself after 15 minutes. (Or: switch off your router for 2 minutes; the clock then opens its setup network too.) |
 | Can't find the clock's address | Look for **caw-clock** in your router's list of devices, or restart the clock and read the **Connected** screen. |
 | Prices show `--` | Normal for the first minute. If it stays, check the clock has internet; `http://<clock address>/api/status` shows each chain's last result. |
