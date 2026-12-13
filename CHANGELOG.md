@@ -14,7 +14,7 @@
   from the other one meanwhile.
 - **Several clocks:** each clock starts its chain checks at a random chain,
   so clocks that start up together don't all ask the same server at once.
-- **Old clock:** more free memory, and /api/status no longer needs a large
+- **ESP8266 board:** more free memory, and /api/status no longer needs a large
   block of memory to answer. Wallet and LP values under $10 show in full
   (they showed only "$").
 - **Requests:** the clock names its version and the project's page in each
