@@ -72,7 +72,8 @@ includes other people's clocks.
   blockchain servers (RPC) on Cronos, BSC, Base, Polygon, Arbitrum,
   Robinhood and Solana for the bridge's burn events, CAW sent to the Cronos
   dead wallet and each chain's supply. The total burned is counted the way
-  the CAW Discord's burn bot counts it.
+  the CAW Discord's burn bot counts it. Cronos, BSC, Base and Arbitrum have
+  a second server for when the first is busy or down.
 - **Holders:** GeckoTerminal (Solana counts both CAW tokens, as the CAW site
   does).
 - **Wallet:** the same blockchain servers (each EVM chain's token balance,

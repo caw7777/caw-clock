@@ -1,5 +1,28 @@
 # Changelog
 
+## v1.3.0
+
+- **Backup servers:** when a chain's blockchain server is busy or down, the
+  clock asks a second one on Cronos, BSC, Base and Arbitrum, so the burn
+  totals, wallet and LP figures keep updating. Burn alerts on BSC, Base and
+  Arbitrum wait for the chain's own server.
+- **Busy servers:** a server that answers "too many requests" gets a rest
+  for as long as it asks (1 to 30 minutes, or 10 if it doesn't say), and
+  one that fails twice in a row rests for 10 minutes. Meanwhile the clock
+  uses the backup, or leaves that chain until the rest is over. DexScreener
+  and GeckoTerminal get the same rest after "too many requests": prices come
+  from the other one meanwhile.
+- **Several clocks:** each clock starts its chain checks at a random chain,
+  so clocks that start up together don't all ask the same server at once.
+- **Old clock:** more free memory, and /api/status no longer needs a large
+  block of memory to answer. Wallet and LP values under $10 show in full
+  (they showed only "$").
+- **Requests:** the clock names its version and the project's page in each
+  request, so a data service can tell where the traffic comes from.
+- **/api/status:** each burn chain says which server answered last
+  (`server`: own, backup or none) and any rests, as do the price servers;
+  block numbers are exact.
+
 ## v1.2.0
 
 - **Sign-in page:** the settings page has its own sign-in page instead of
