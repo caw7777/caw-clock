@@ -57,12 +57,14 @@ never show the same screen at once. With as many clocks as screens, each keeps
 its own screen and only the memes change. One clock leads, chosen
 automatically by its chip ID (a number built into each clock; the Status tab
 says whether a clock leads or follows). The others use its chains, time per
-chain, screens and wallet addresses, and their Display tab links to it.
+chain, screens and wallet addresses, and their Crypto tab links to it.
 
 Use clock sync on your own Wi-Fi. The leading clock shares its public wallet
 addresses with every clock on the same Wi-Fi that has sync on, and those
 clocks show its wallets. On shared Wi-Fi (an office, a share house), that
-includes other people's clocks.
+includes other people's clocks. To keep its addresses to itself, untick **Share this
+clock's wallets when it leads** (Display tab) on the leading clock; the other
+clocks then show their own wallets.
 
 ### Where the figures come from
 
@@ -138,17 +140,18 @@ new one. Settings and memes are kept ([details](INSTALL.md#troubleshooting)).
   burns (each with a link to its transaction) and each chain's last check;
   after a start, how far the supply, wallet and LP screens are; clock sync; the
   clock's address, signal and memory
-- **Display:** brightness, night mode, chains and the time on each, price
-  alert, burn alert (with **Preview the burn alert**), supply screen, clock
-  sync, 12- or 24-hour clock, time zone
+- **Display:** brightness, night mode, clock sync (and whether a leading
+  clock shares its wallets), 12- or 24-hour clock, time zone
+- **Crypto:** chains and the time on each, price alert, burn alert (with
+  **Preview the burn alert**), supply screen
 - **Memes:** rotation, and the meme library (add, hide, delete, show all /
   hide all)
 - **Wallet:** your 0x and Solana addresses (one per line, up to three of
   each; leave them empty to turn it off), up to three names (name.caw), what
   the wallet screen shows, and
   the LP screen (off, or what it shows)
-- **System:** Wi-Fi, clock password, sign out, check for updates, install a
-  file, restart, factory reset
+- **System:** Wi-Fi, clock password, sign out, check for updates, install
+  new versions automatically, install a file, restart, factory reset
 
 `http://<clock address>/api/status` has everything as JSON, including memory
 and the last restart reason, but never wallet addresses or amounts.
@@ -175,7 +178,8 @@ the clock starts in setup mode.
 - **Updates** come from this repository's releases and are installed only if
   their SHA-256 matches the release's `SHA256SUMS.txt`. The clock checks once
   a day (or when you press **Check for updates**) and installs only when you
-  press **Install**.
+  press **Install**, or, with **Install new versions automatically** ticked
+  (System tab), at night between 3 and 5 am, with the same SHA-256 check.
 - **Built-in backup:** the ESP8266 board keeps a copy of the current version
   while an update installs (about 1 MB of meme storage, freed again after 10
   minutes) and goes back to it if the new version doesn't start. The ESP32-C2

@@ -199,7 +199,8 @@ Settings page: `http://<clock address>/`, signed in with your clock password.
 - **Wallet:** your 0x and Solana addresses for the wallet screen (up to
   three of each, one per line). Leave them empty to turn it off.
 - **System:** Wi-Fi and clock password (change either at any time), check
-  for updates and install them (route A), restart, factory reset. A factory
+  for updates and install them (route A), install new versions
+  automatically (at night, between 3 and 5 am), restart, factory reset. A factory
   reset erases Wi-Fi, password and settings: do this before you give the
   clock away or sell it.
 

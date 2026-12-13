@@ -1,5 +1,35 @@
 # Changelog
 
+## v1.4.0
+
+- **Sign-in page:** always sent whole. Depending on the page's length, the
+  end of its script could be left off, and then every password was refused
+  as wrong.
+- **Polygon:** a backup server (dRPC) for the supply, wallet and name
+  requests while Polygon's own server rests, like Cronos, BSC, Base and
+  Arbitrum have. Its burns wait for the own server.
+- **Wallet and LP screens:** a chain that can't be reached no longer keeps
+  them off the screen. Its row shows "--" until it answers, and the total
+  adds up the chains that did. /api/status lists such a chain under `wallet`
+  as `missing`.
+- **Prices:** one DexScreener request brings every chain's price instead of
+  one request per chain (a chain it leaves out is asked for on its own).
+  /api/status shows it as `dexscreenerAll`.
+- **Clock sync:** a "Share this clock's wallets when it leads" choice on the
+  Display tab. Untick it and the leading clock keeps its wallet addresses to
+  itself; the other clocks show their own. /api/status shows it under `sync`.
+- **Settings page:** a new Crypto tab holds the chains, time on each chain,
+  price alert, burn alert and supply screen; the Display tab keeps the
+  screen, clock sync, clock and time zone. With clock sync, the Crypto tab says
+  when a clock leads the others, as it already did when one follows.
+- **Automatic updates:** an "Install new versions automatically" choice on
+  the System tab. A new release is installed at night, between 3 and 5 am,
+  with the same download and SHA-256 check as the Install button. A version
+  that fails three times, or that the clock had to go back from, waits for
+  you. /api/status shows it under `updateCheck`.
+- **New clocks (ESP32-C2):** the screen keeps its brightness while an update
+  installs (it could drop to the night brightness until the update was done).
+
 ## v1.3.0
 
 - **Backup servers:** when a chain's blockchain server is busy or down, the
