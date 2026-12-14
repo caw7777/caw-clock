@@ -42,7 +42,8 @@ And between the chains:
   ([picture](docs/supply-screen.png)).
 - **Wallet screen** (optional): your CAW on every chain and its value, for up
   to three 0x and three Solana addresses; CAW and its value, CAW only, or the
-  value only ([picture](docs/wallet-screen.png), made-up holdings). Names
+  value only ([picture](docs/wallet-screen.png), made-up holdings). A chain
+  that can't be reached shows "--" until it answers. Names
   from Unstoppable Domains (".caw" and the others) work too: the clock looks
   up their addresses.
 - **LP screen** (optional): the CAW the same addresses hold in liquidity
@@ -62,9 +63,9 @@ chain, screens and wallet addresses, and their Crypto tab links to it.
 Use clock sync on your own Wi-Fi. The leading clock shares its public wallet
 addresses with every clock on the same Wi-Fi that has sync on, and those
 clocks show its wallets. On shared Wi-Fi (an office, a share house), that
-includes other people's clocks. To keep its addresses to itself, untick **Share this
-clock's wallets when it leads** (Display tab) on the leading clock; the other
-clocks then show their own wallets.
+includes other people's clocks. To keep its addresses to itself, untick
+**Share this clock's wallets when it leads** (Display tab) on the leading
+clock; the other clocks then show their own wallets.
 
 ### Where the figures come from
 
@@ -74,8 +75,8 @@ clocks then show their own wallets.
   blockchain servers (RPC) on Cronos, BSC, Base, Polygon, Arbitrum,
   Robinhood and Solana for the bridge's burn events, CAW sent to the Cronos
   dead wallet and each chain's supply. The total burned is counted the way
-  the CAW Discord's burn bot counts it. Cronos, BSC, Base and Arbitrum have
-  a second server for when the first is busy or down.
+  the CAW Discord's burn bot counts it. Cronos, BSC, Base, Polygon and
+  Arbitrum have a second server for when the first is busy or down.
 - **Holders:** GeckoTerminal (Solana counts both CAW tokens, as the CAW site
   does).
 - **Wallet:** the same blockchain servers (each EVM chain's token balance,
@@ -134,7 +135,9 @@ new one. Settings and memes are kept ([details](INSTALL.md#troubleshooting)).
 
 ## Settings page
 
-`http://<clock address>/`, signed in with the clock password. Five tabs:
+`http://<clock address>/`, signed in with the clock password. Six tabs:
+
+![The settings page's six tabs (made-up data)](docs/settings-tabs.png)
 
 - **Status:** each chain's price and last update; total burned, the last
   burns (each with a link to its transaction) and each chain's last check;
@@ -195,7 +198,24 @@ the clock starts in setup mode.
   announce themselves on your Wi-Fi every 10 seconds (UDP broadcast, port
   41777), and the leading clock sends its wallet addresses to the others the
   same way, not encrypted.
-- Nothing personal is built into the firmware (the default time zone is UTC).
+
+### What it doesn't protect against
+
+- **Someone watching your Wi-Fi.** The settings page is for your own network.
+  Anyone who can see its traffic (an open or shared Wi-Fi, or a compromised
+  device on it) can copy a signed-in browser's cookie and change the
+  settings, or record a sign-in and try passwords against it offline. Use the
+  clock on a network you trust, give it a password you don't use anywhere
+  else, and don't open its port to the internet. The clock holds no keys or
+  funds, only public wallet addresses.
+- **Digest sign-in from tools** (curl and the like) is weaker than the sign-in
+  page: on a watched network, a recorded request can be sent again. Use it on
+  your own network only.
+- **A tampered release.** Updates are checked against `SHA256SUMS.txt` from
+  the same release. That catches a damaged or swapped download, but not a
+  release that was changed at the source (through the GitHub account, say):
+  updates aren't signed with a separate key. If that matters to you, leave
+  automatic updates off and install versions you've looked at.
 
 ## Building
 
