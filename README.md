@@ -165,6 +165,19 @@ the clock starts in setup mode.
 
 ## Safety and security
 
+- **No phone home:** the clock has no account, no analytics and no server of
+  ours. Nobody can see how many clocks there are or what they show. It only
+  connects to:
+  - the price sites (DexScreener, GeckoTerminal) and public blockchain
+    servers, for the figures it shows;
+  - GitHub, once a day, to see whether there's a new version (it only reads
+    the latest version number), and to download one when you install it;
+  - the time servers pool.ntp.org and time.google.com, for the clock.
+
+  Each request names the app and its version ("CAW-Clock/1.4.0"), nothing
+  else about the clock. Your wallet addresses only go to the blockchain
+  servers that look up their balances; no one else gets them.
+  Clock sync stays on your Wi-Fi.
 - **Internet data** (prices, burns, wallets, updates): HTTPS with certificate
   checks against built-in roots (GTS, ISRG, SSL.com, USERTrust).
 - **Settings page:** HTTP on your network. Its sign-in page never sends the
