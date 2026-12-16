@@ -11,6 +11,8 @@ own: no server, app or account.
 
 ![Burn alerts: a bridge burn, another wallet's burn and The Great Furnace's](docs/burn-screens.png)
 
+![ESP32-C2 board: a big buy alert, a CRO staking alert and the 7-day chart (example figures)](docs/alerts-charts.png)
+
 ## What it shows
 
 It rotates through the main CAW pool on **Cronos, Solana, Base, Robinhood and
@@ -65,8 +67,8 @@ And between the chains:
   you choose (0 for off) with the crow with knife validator on the Cronos POS
   chain, the clock shows it full screen: the CRO, and the
   validator's total stake. It reads the validator's stake about once a minute
-  from Crypto.org's public server. Silent during night mode, as the big buy
-  alert.
+  from Crypto.org's public server. Silent during night mode unless big buy
+  alerts are on at night.
 - **Price charts** (optional, ESP32-C2 board): the price over 7 days or
   30 days, or both, each on a screen of its own with the change, high and
   low, after the supply, wallet and LP screens. They chart the first shown
