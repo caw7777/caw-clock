@@ -31,6 +31,9 @@ And between the chains:
 - **Price alert:** when a chain moves a lot in an hour, the clock jumps to it
   and the price flashes green (up) or red (down) for 5 minutes
   ([picture](docs/price-alert.png)).
+- **Price target:** set a price on the Crypto tab, and the price flashes the
+  same way when CAW rises or falls to it (the middle one of the shown chains'
+  prices counts). Once each way, until the price has moved 3% away again.
 - **Burn alert:** when someone bridges CAW, the 0.5% the bridge burns takes
   over the screen for 20 seconds: the route with each chain's logo ("bsc to
   solana"), the amount bridged and the total burned
@@ -50,14 +53,32 @@ And between the chains:
   pools, per chain, and the value of those positions (both tokens): classic
   pools and concentrated (v3) positions, staked VVS pool tokens included
   ([picture](docs/lp-screen.png), made-up holdings).
+- **Big buy alert** (ESP32-C2 board): when someone buys CAW worth at least
+  the amount you choose (0 for off) at once, the clock shows it full
+  screen: the dollars, the chain and the CAW, with an animated meme. Big
+  sells too, in red, if you tick the box. It watches the main pool on each
+  shown chain (Cronos, Base, Robinhood, BSC; not Solana) from the same public
+  blockchain servers as the burns: Cronos about every 30 seconds, the others
+  about every 90. Buys close together add up ("3 buys"). Silent during night
+  mode unless you tick **During night mode too**.
+- **CRO staking alert** (ESP32-C2 board): when someone stakes at least the CRO
+  you choose (0 for off) with the crow with knife validator on the Cronos POS
+  chain, the clock shows it full screen: the CRO, and the
+  validator's total stake. It reads the validator's stake about once a minute
+  from Crypto.org's public server. Silent during night mode, as the big buy
+  alert.
+- **Price charts** (optional, ESP32-C2 board): the price over 7 days or
+  30 days, or both, each on a screen of its own with the change, high and
+  low, after the supply, wallet and LP screens. They chart the first shown
+  chain.
 
 ### Several clocks
 
 With **Clock sync** on, CAW Clocks on the same Wi-Fi rotate together and
 never show the same screen at once. With as many clocks as screens, each keeps
 its own screen and only the memes change. One clock leads, chosen
-automatically by its chip ID (a number built into each clock; the Status tab
-says whether a clock leads or follows). The others use its chains, time per
+automatically: an ESP32-C2 board if there is one, then by chip ID (a number
+built into each clock; the Status tab says whether a clock leads or follows). The others use its chains, time per
 chain, screens and wallet addresses, and their Crypto tab links to it.
 
 Use clock sync on your own Wi-Fi. The leading clock shares its public wallet
@@ -145,8 +166,10 @@ new one. Settings and memes are kept ([details](INSTALL.md#troubleshooting)).
   clock's address, signal and memory
 - **Display:** brightness, night mode, clock sync (and whether a leading
   clock shares its wallets), 12- or 24-hour clock, time zone
-- **Crypto:** chains and the time on each, price alert, burn alert (with
-  **Preview the burn alert**), supply screen
+- **Crypto:** chains and the time on each, price alert, price target, burn
+  alert (with **Preview the burn alert**), big buy alert (ESP32-C2 board, with
+  **Preview the big buy alert**), CRO staking alert (ESP32-C2 board, with
+  **Preview the staking alert**), supply screen, price charts (ESP32-C2 board)
 - **Memes:** rotation, and the meme library (add, hide, delete, show all /
   hide all)
 - **Wallet:** your 0x and Solana addresses (one per line, up to three of
@@ -174,7 +197,7 @@ the clock starts in setup mode.
     the latest version number), and to download one when you install it;
   - the time servers pool.ntp.org and time.google.com, for the clock.
 
-  Each request names the app and its version ("CAW-Clock/1.4.0"), nothing
+  Each request names the app and its version ("CAW-Clock/1.5.0"), nothing
   else about the clock. Your wallet addresses only go to the blockchain
   servers that look up their balances; no one else gets them.
   Clock sync stays on your Wi-Fi.
@@ -221,9 +244,10 @@ the clock starts in setup mode.
   clock on a network you trust, give it a password you don't use anywhere
   else, and don't open its port to the internet. The clock holds no keys or
   funds, only public wallet addresses.
-- **Digest sign-in from tools** (curl and the like) is weaker than the sign-in
-  page: on a watched network, a recorded request can be sent again. Use it on
-  your own network only.
+- **What a tool sends.** Digest sign-in (curl and the like) proves the
+  password without sending it, and a recorded request can't be sent again,
+  but the request itself (the settings in a form, say) isn't signed: on a
+  watched network it could be changed on the way.
 - **A tampered release.** Updates are checked against `SHA256SUMS.txt` from
   the same release. That catches a damaged or swapped download, but not a
   release that was changed at the source (through the GitHub account, say):

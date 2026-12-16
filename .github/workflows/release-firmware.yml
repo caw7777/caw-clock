@@ -17,15 +17,18 @@ on:
         required: true
         default: "0.0.0-test"
 
+# Actions are pinned to the commits of the tags named beside them. The build
+# only reads the repository; attaching the files to the release is a separate
+# job, the only one allowed to write.
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Check out the release tag
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ github.event.release.tag_name || github.ref }}
 
@@ -47,7 +50,7 @@ jobs:
           echo "SOURCE_ROOT=$ROOT" >> "$GITHUB_ENV"
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.12"
 
@@ -198,30 +201,42 @@ jobs:
       # Not a release asset: kept with the run to decode crash reports
       # (lastCrash) from this release.
       - name: Keep firmware symbols
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: firmware-symbols-${{ env.VERSION }}
           path: ${{ env.SOURCE_ROOT }}/firmware/.pio/build/sdpro_caw_standalone/firmware.elf
           retention-days: 90
 
       - name: Keep SDC2 firmware symbols
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: firmware-symbols-sdc2-${{ env.VERSION }}
           path: ${{ env.SOURCE_ROOT }}/caw-c2/.pio/build/sdc2/firmware.elf
           retention-days: 90
 
-      - name: Keep dry-run assets
-        if: github.event_name != 'release'
-        uses: actions/upload-artifact@v4
+      # The release files: a dry run's result, or what the publish job
+      # attaches.
+      - name: Keep the release files
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: release-dry-run
+          name: ${{ github.event_name == 'release' && 'release-assets' || 'release-dry-run' }}
           path: release/
           retention-days: 7
 
-      - name: Attach assets to the release
-        if: github.event_name == 'release'
+  publish:
+    needs: build
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Attach the files to the release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "$TAG" release/* --clobber --repo "$GITHUB_REPOSITORY"
+        run: |
+          gh run download "$GITHUB_RUN_ID" --name release-assets --dir release --repo "$GITHUB_REPOSITORY"
+          ls -l release
+          (cd release && sha256sum -c SHA256SUMS.txt)
+          gh release upload "$TAG" release/* --clobber --repo "$GITHUB_REPOSITORY"

@@ -193,8 +193,8 @@ Settings page: `http://<clock address>/`, signed in with your clock password.
 
 - **Status:** prices, burns, and the clock's address, signal and memory.
 - **Display:** brightness, night mode, which chains to show and for how long,
-  price alert, burn alert, supply screen, clock sync, 12- or 24-hour clock,
-  time zone.
+  price alert, price target, burn alert, big buy alert, CRO staking alert and
+  price charts (ESP32-C2 board), supply screen, clock sync, 12- or 24-hour clock, time zone.
 - **Memes:** rotation, and adding or hiding memes.
 - **Wallet:** your 0x and Solana addresses for the wallet screen (up to
   three of each, one per line). Leave them empty to turn it off.
@@ -213,6 +213,7 @@ Settings page: `http://<clock address>/`, signed in with your clock password.
 | Can't find the clock's address | Look for **caw-clock** in your router's list of devices, or restart the clock and read the **Connected** screen. |
 | Prices show `--` | Normal for the first minute. If it stays, check the clock has internet; `http://<clock address>/api/status` shows each chain's last result. |
 | **Safe mode** on the screen | The clock restarted several times in a row, so it paused price updates. The settings page still works: press **Restart normally**, or install other firmware. Please report it with a screenshot of `/api/status`. |
+| Installing from a computer with `curl` | Sign in with Digest: `curl --digest -u 'admin:<clock password>' -F "firmware=@caw-clock-<version>.bin" http://<clock address>/update` (the ESP32-C2 board takes `caw-clock-sdc2-<version>.bin`). Without `--digest` the clock answers 401 and nothing is changed. A clock without a password, or on its setup network, needs no `-u`. |
 | Stuck on **Updating** | Wait 30 seconds: an interrupted upload is discarded and the normal screen returns. Then try the install again. |
 | Screen dark at night | Night mode (Display settings) may be dimming or switching it off on purpose. |
 

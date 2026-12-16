@@ -20,7 +20,7 @@ jobs:
     env:
       OTA_LIMIT: 1044464
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       # Each test build reports its commit as its version (status page,
       # /api/status, lastCrash.firmware), so a crash names the exact build.
@@ -35,7 +35,7 @@ jobs:
           test -f "$ROOT/firmware/src/CawStandalone/caw_standalone.cpp"
           echo "SOURCE_ROOT=$ROOT" >> "$GITHUB_ENV"
 
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.12"
 
@@ -66,14 +66,14 @@ jobs:
           mkdir -p symbols
           cp "$SOURCE_ROOT/firmware/.pio/build/sdpro_caw_standalone/firmware.elf" symbols/
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: caw-clock-standalone
           path: out/
           if-no-files-found: error
           retention-days: 30
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: caw-clock-standalone-symbols
           path: symbols/

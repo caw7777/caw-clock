@@ -1,5 +1,54 @@
 # Changelog
 
+## v1.5.0
+
+- **Price target:** a new setting on the Crypto tab. Type a price (for
+  example 0.00000006) and the price flashes green when CAW rises to it, or
+  red when it falls to it, for 5 minutes. The middle one of the shown chains'
+  prices counts, so one chain a little off doesn't set it off. It flashes
+  once each way, then waits until the price has moved 3% away from the target
+  before it can flash again. Leave it empty to turn it off.
+- **Sign-in for tools** (Digest, such as curl --digest): the same, stricter
+  check on both boards. A recorded request can no longer be sent again: each
+  sign-in code lasts 5 minutes and each request must count up. The signed
+  address must be the page asked for. Basic sign-in, which sends the password
+  itself, is refused. Wrong passwords count towards the same 1-minute lock as
+  the sign-in page.
+- **Release builds:** the build steps can only read the repository; only the
+  step that attaches the files to the release can write, after checking them
+  against SHA256SUMS.txt. The build actions are pinned to exact versions.
+- **Big buy alert (ESP32-C2 board):** a buy of CAW worth at least the
+  amount you set on the Crypto tab (0 turns it off) takes over the screen
+  like a burn: the dollars, the chain, the CAW and an animated meme. Tick
+  **Big sells too** for sells in red. The clock reads the trades of the main
+  pool on each shown chain (Cronos, Base, Robinhood, BSC) from the public
+  blockchain servers it already uses: Cronos about every 30 seconds, the
+  others about every 90. Buys within a minute of each other add up. It stays
+  silent during night mode unless you tick **During night mode too**. Preview
+  it with **Preview the big buy alert**.
+- **CRO staking alert (ESP32-C2 board):** when someone stakes at least the
+  CRO you set on the Crypto tab (0 turns it off) with the crow with knife
+  validator, the clock shows it like a big buy: the CRO staked and the
+  validator's total. It reads the validator's stake from Crypto.org's public
+  server about once a minute; stakes close together add up. Silent during
+  night mode unless big buy alerts are on at night. Preview it with
+  **Preview the staking alert**.
+- **Price charts (ESP32-C2 board):** a new setting on the Crypto tab adds a
+  7-day chart, a 30-day chart, or both, each on a screen of its own after the
+  supply, wallet and LP screens: the first shown chain's price, its change
+  over the period, and the high and low. In a synced group the leader's
+  choice counts; an ESP8266 board in the group shows a chain in their place.
+- **Clock sync:** an ESP32-C2 board now leads whenever one is in the group
+  (before, the chip ID alone decided).
+- **Clock sync:** a group with a clock still on 1.4 stays in step: the price
+  chart screens join the shared rotation only once every clock in the group
+  runs 1.5 or later. The Status tab shows how many clocks are older
+  (`sync.olderClocks`). From 1.5, screens added in later versions stay in step
+  too, with a chain shown in their place on boards without them.
+- **ESP8266 board:** more free main-stack memory while the clock checks LP
+  positions and wallet names.
+- **Wallet tab:** a missing space between two sentences.
+
 ## v1.4.0
 
 - **Sign-in page:** always sent whole. Depending on the page's length, the
