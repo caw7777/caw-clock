@@ -158,6 +158,9 @@ Good to know:
   tries again, and after the third failed try the clock goes back to its
   factory firmware, unchanged. Fix the connection and upload the installer
   again.
+- **If the screen says DO NOT UNPLUG in red** (very rare), the clock couldn't
+  write its new flash layout and keeps trying. Leave it plugged in until it
+  goes on: without a layout it can't start again.
 - The installer installs exactly the release it came with: it checks the
   download's SHA-256 against the one built into it before anything is
   changed.

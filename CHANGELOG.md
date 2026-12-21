@@ -1,5 +1,28 @@
 # Changelog
 
+## v1.5.1
+
+- **Safer settings page (both boards):** requests are checked more strictly
+  before the password is asked for. A broken or hostile request from a
+  device on your home network could restart the clock or stop its screen; it
+  is now refused.
+- **Smoother screen (ESP32-C2 board):** a browser that goes away halfway
+  through a page no longer holds up the screen.
+- **Update safety (ESP32-C2 board):** if a new version doesn't start and the
+  clock goes back to the one before, the System tab says so with the right
+  version, and automatic updates skip that version.
+- **24-hour charts fill in again after a restart (ESP8266 board):** hours
+  missed while the clock was off or offline are downloaded once it is back.
+  In 1.5.0 the clock ran out of memory for that and the charts stayed short.
+- **Settings survive a power cut** at the moment they are saved (both boards).
+- **Recovery mode (both boards)** opens without the password only for devices
+  on the clock's own setup network.
+- **Safer installer (ESP32-C2 board):** its last step changes how the clock's
+  flash is divided. If the clock can't write that, the installer now tries
+  again or puts the old layout back, and doesn't restart until one of them is
+  safely in place. Before, a failed write left a clock that needed a serial
+  adapter to start again.
+
 ## v1.5.0
 
 - **Price target:** a new setting on the Crypto tab. Type a price (for

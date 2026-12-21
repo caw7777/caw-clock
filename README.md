@@ -199,7 +199,7 @@ the clock starts in setup mode.
     the latest version number), and to download one when you install it;
   - the time servers pool.ntp.org and time.google.com, for the clock.
 
-  Each request names the app and its version ("CAW-Clock/1.5.0"), nothing
+  Each request names the app and its version ("CAW-Clock/1.5.1"), nothing
   else about the clock. Your wallet addresses only go to the blockchain
   servers that look up their balances; no one else gets them.
   Clock sync stays on your Wi-Fi.
