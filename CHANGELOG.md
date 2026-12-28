@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.5.2
+
+- **No more frozen clock (ESP32-C2 board):** if a server went silent halfway
+  through an answer, the clock could wait for it forever: the screen stopped
+  and the settings page didn't open until the clock was unplugged. It now
+  gives up after a few seconds and tries again later.
+- **Restarts itself if it ever gets stuck (ESP32-C2 board):** if the clock
+  makes no progress for 5 minutes, it restarts, and /api/status shows where
+  it was stuck under `lastCrash`.
+
 ## v1.5.1
 
 - **Safer settings page (both boards):** requests are checked more strictly
